@@ -2,6 +2,8 @@
 
 BAS = Baseline Agent System / 定锚系统
 
+> 说明：本指南是一个通用的 Web MCP 配置示例（web-fetch + Tavily 联网搜索），不是 BAS 自己的 Agent 服务端；BAS 本身不提供服务端。
+
 ## 2个 MCP 能力
 - web-fetch: 抓任意 URL(`uvx mcp-server-fetch`)
 - web-search: Tavily 联网搜索(`tavily-mcp@0.2.3`)
@@ -11,7 +13,7 @@ BAS = Baseline Agent System / 定锚系统
 - 安装 Node.js,并到 tavily.com 申请 API Key,供 web-search 使用
 
 ## 使用方法
-1. 把本目录的 mcp.json 复制到你的项目根目录,并改名为 .mcp.json(内容与本仓库根目录的 .mcp.json 相同)
+1. 把本仓库根目录的 .mcp.json 复制到你的项目根目录(根目录 .mcp.json 是唯一正本,mcp/ 目录下不再保留副本)
 2. 把 `YOUR_TAVILY_KEY` 换成你自己的 Tavily API Key(只在本地修改,不要提交到仓库)
 3. 在 Cursor / Claude / VS Code 开启 MCP
 4. Agent 即可联网搜索 -> 抓取 -> 按 BAS 模板输出

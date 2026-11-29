@@ -1,0 +1,19 @@
+# BAS VERSION.yaml — Single Version Source / 唯一版本源
+# Rule: Any version change only in this file.
+# 规则:任何版本号只改这里。
+version: 0.1.0
+date: 2026-11-29
+components:
+  whitepaper: "1.0" # book/Baseline_Whitepaper.pdf (2 pages, 7 chapters)
+  ebook: "1.0" # book/Baseline_Bilingual_Ebook.pdf (2 pages, same 7 chapters)
+  trailer: 50s # assets/baseline_50s_trailer.mp4, 50.04s, 18.5MB
+  templates:
+    seven_day_checkin: "1.0" # templates/Baseline_7Day_Test_Checkin.xlsx
+    three_layers: "1.0" # templates/Baseline_3Layers_Template.xlsx
+    sheets: "1.0" # templates/BASELINE_Sheets_Template.xlsx
+  mcp_config: "1.0" # .mcp.json (single canonical copy at repo root)
+  site: 0.1.0 # index.html (full app) + docs/index.html (simple landing)
+  claim_registry: BAS-P001 # see EVIDENCE-BAS-P001.md
+notes:
+  - Meaning Intelligence canon (Canon V7.0 / Research v0.2.0 / Stack v2.0) is the source of the 3 Layers, not the BAS version.
+  - White Paper version follows the PDF itself (v1.0), not the earlier README text (v1.1).

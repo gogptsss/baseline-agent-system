@@ -1,0 +1,60 @@
+1
+00:00:00,000 --> 00:00:01,760
+Welcome to Baseline Agent System.
+
+2
+00:00:01,760 --> 00:00:03,520
+Anchor on system, not on luck.
+
+3
+00:00:03,520 --> 00:00:07,000
+Most agents fail because they rely on a single lucky prompt.
+
+4
+00:00:07,000 --> 00:00:10,060
+Our answer is four principles: Consistency, Reversibility, Retunability, Zero Reset.
+
+5
+00:00:10,460 --> 00:00:14,420
+Most agents fail because they rely on a single lucky prompt.
+
+6
+00:00:14,420 --> 00:00:20,120
+Our answer is four principles: Consistency, Reversibility, Retunability, Zero Reset.
+
+7
+00:00:20,120 --> 00:00:22,200
+Same input, same output.
+
+8
+00:00:23,000 --> 00:00:24,940
+Determinism, not mysticism.
+
+9
+00:00:25,360 --> 00:00:28,020
+Every change can be safely rolled back.
+
+10
+00:00:30,680 --> 00:00:32,540
+No need to rebuild to retune.
+
+11
+00:00:32,540 --> 00:00:34,240
+Never start from scratch.
+
+12
+00:00:34,900 --> 00:00:39,840
+You'll get the complete template - sheets, README, landing page.
+
+13
+00:00:40,400 --> 00:00:41,980
+We launched it overnight.
+
+14
+00:00:41,980 --> 00:00:45,120
+From GitHub to Cloudflare and then to Product Hunt.
+
+15
+00:00:45,120 --> 00:00:46,300
+Start from Baseline.
+

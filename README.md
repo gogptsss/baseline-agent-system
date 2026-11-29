@@ -44,7 +44,7 @@ One section only. The earlier short "3 Layers" summary has been merged into this
 ### Org 组织层
 
 - Record: VERSION.yaml as Single Version Source; Template Library, Version + Review
-- Canon V7.0 / Research v0.2.0 / Stack v2.0 / White Paper v1.1
+- BAS version: 0.1.0, see VERSION.yaml (the single version source). Meaning Intelligence canon (Canon V7.0 / Research v0.2.0 / Stack v2.0) is the source of the 3 Layers, not the BAS version. White Paper v1.0 (matches book/Baseline_Whitepaper.pdf).
 - Rule: Any version change only in VERSION.yaml
 
 ## Claim Governance

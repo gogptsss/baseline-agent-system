@@ -1,0 +1,4 @@
+# Binary files must not be altered by line-ending conversion or diff drivers.
+*.pdf binary
+*.mp4 binary
+*.xlsx binary

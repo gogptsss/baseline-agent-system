@@ -1,0 +1,27 @@
+Baseline Agent System - Trailer Narration (EN)
+Source: assets/baseline_50s_trailer.mp4 (50.04s)
+Method: spoken audio is Chinese; transcribed with faster-whisper small (zh)
+with word timestamps, then translated to the English lines shown in the
+burned-in bilingual subtitles (cross-checked frame by frame, 1fps).
+Speech runs 00:00-46.30; 46.30-50.04 is the silent end card.
+Note: the video's on-screen label writes the third principle as 可重调性
+while the project canon (README) writes 可再调; the narration follows the
+spoken/video wording. The 07.00-10.06 list is reconstructed from the
+clearer 14.42-20.12 repeat and the on-screen labels; the ASR fragment
+there is garbled.
+
+[00.00 - 01.76] Welcome to Baseline Agent System.
+[01.76 - 03.52] Anchor on system, not on luck.
+[03.52 - 07.00] Most agents fail because they rely on a single lucky prompt.
+[07.00 - 10.06] Our answer is four principles: Consistency, Reversibility, Retunability, Zero Reset.
+[10.46 - 14.42] Most agents fail because they rely on a single lucky prompt.
+[14.42 - 20.12] Our answer is four principles: Consistency, Reversibility, Retunability, Zero Reset.
+[20.12 - 22.20] Same input, same output.
+[23.00 - 24.94] Determinism, not mysticism.
+[25.36 - 28.02] Every change can be safely rolled back.
+[30.68 - 32.54] No need to rebuild to retune.
+[32.54 - 34.24] Never start from scratch.
+[34.90 - 39.84] You'll get the complete template - sheets, README, landing page.
+[40.40 - 41.98] We launched it overnight.
+[41.98 - 45.12] From GitHub to Cloudflare and then to Product Hunt.
+[45.12 - 46.30] Start from Baseline.
