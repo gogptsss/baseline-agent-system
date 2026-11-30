@@ -1,0 +1,28 @@
+{
+  "name": "baseline-agent-system",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build && node scripts/build-static.mjs",
+    "test": "vitest run",
+    "test:sandbox": "vitest run --config vitest.sandbox.config.mjs",
+    "check": "npm test && npm run test:sandbox && npm run build"
+  },
+  "dependencies": {
+    "lucide-react": "^0.468.0",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "yaml": "^2.8.0"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.3.0",
+    "@testing-library/user-event": "^14.6.1",
+    "@vitejs/plugin-react": "^5.0.0",
+    "jsdom": "^26.0.0",
+    "vite": "^7.0.0",
+    "vitest": "^5.1.2"
+  }
+}
