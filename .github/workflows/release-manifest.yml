@@ -1,0 +1,76 @@
+# Release Manifest — Issue #4
+# Generates release-manifest.json on every push to main and on every tag.
+# The manifest is uploaded as a CI artifact ("release-manifest") and is NOT
+# committed back to the repo: committing from CI would need write
+# permissions and would trigger this workflow again. The single version
+# source stays VERSION.yaml; the manifest only reads it.
+# This workflow also runs on pull requests so a PR can prove the manifest
+# generation works before it is merged.
+name: Release Manifest
+
+on:
+  push:
+    branches: [main]
+    tags: ['*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  manifest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check README BAS version matches VERSION.yaml
+        run: node scripts/check-readme-version.mjs
+
+      - name: Run unit tests
+        id: unit
+        continue-on-error: true
+        run: npm test
+
+      - name: Run sandbox / integration tests
+        id: integration
+        continue-on-error: true
+        run: npm run test:sandbox
+
+      - name: Generate release manifest
+        if: always()
+        run: >
+          node scripts/generate-release-manifest.mjs
+          --output release-manifest.json
+          --unit-tests ${{ steps.unit.outcome }}
+          --integration-tests ${{ steps.integration.outcome }}
+          --e2e-tests pending
+          --deployment-check pending
+
+      - name: Validate manifest JSON
+        if: always()
+        run: node -e "JSON.parse(require('fs').readFileSync('release-manifest.json','utf8')); console.log('release-manifest.json is valid JSON')"
+
+      - name: Upload release manifest
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-manifest
+          path: release-manifest.json
+          retention-days: 90
+
+      - name: Fail if tests failed
+        if: steps.unit.outcome == 'failure' || steps.integration.outcome == 'failure'
+        run: |
+          echo "Unit or integration tests failed; see the manifest verification section." >&2
+          exit 1
