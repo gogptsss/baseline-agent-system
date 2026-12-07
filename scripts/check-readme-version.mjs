@@ -3,11 +3,17 @@
  * Fail CI if README.md states a BAS version that disagrees with
  * VERSION.yaml (Issue #4).
  *
- * Only the BAS version statement is checked — the patterns
- * "BAS version: X.Y.Z" and "BAS vX.Y.Z". Other version numbers in README
- * are deliberately ignored: White Paper v1.0, Meaning Intelligence
+ * Exact coverage is deliberately narrow and case-sensitive. It matches only:
+ *   - "BAS version: X.Y.Z" (colon immediately after "version")
+ *   - "BAS vX.Y.Z" (capital BAS, single space, lowercase v)
+ * both with exactly three numeric segments.
+ * It does NOT catch "BAS version is X.Y.Z", "BAS X.Y.Z", a lowercase
+ * "bas version: X.Y.Z", or two-segment versions. Other version numbers in
+ * README are deliberately ignored: White Paper v1.0, Meaning Intelligence
  * v0.2.0 / Canon V7.0 / Stack v2.0 are different version lines, not the
- * BAS version, and VERSION.yaml says so explicitly.
+ * BAS version, and VERSION.yaml says so explicitly. Widening these patterns
+ * would turn those lines into false positives, so the coverage stays exact.
+ * If README states no matching BAS version, the check fails.
  *
  * Usage:
  *   node scripts/check-readme-version.mjs [--root <repo-root>]

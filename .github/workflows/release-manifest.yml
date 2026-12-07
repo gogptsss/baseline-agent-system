@@ -47,13 +47,27 @@ jobs:
         continue-on-error: true
         run: npm run test:sandbox
 
+      - name: Require unit and integration outcomes
+        if: always()
+        run: |
+          case "${{ steps.unit.outcome }}" in
+            success|failure) ;;
+            *) echo "unit test outcome was '${{ steps.unit.outcome }}'; expected success or failure" >&2; exit 1 ;;
+          esac
+          case "${{ steps.integration.outcome }}" in
+            success|failure) ;;
+            *) echo "integration test outcome was '${{ steps.integration.outcome }}'; expected success or failure" >&2; exit 1 ;;
+          esac
+
       - name: Generate release manifest
         if: always()
         run: >
           node scripts/generate-release-manifest.mjs
           --output release-manifest.json
-          --unit-tests ${{ steps.unit.outcome }}
-          --integration-tests ${{ steps.integration.outcome }}
+          --ref ${{ github.ref }}
+          --commit ${{ github.event.pull_request.head.sha || github.sha }}
+          --unit-tests ${{ steps.unit.outcome == 'success' && 'passed' || 'failed' }}
+          --integration-tests ${{ steps.integration.outcome == 'success' && 'passed' || 'failed' }}
           --e2e-tests pending
           --deployment-check pending
 
@@ -69,8 +83,8 @@ jobs:
           path: release-manifest.json
           retention-days: 90
 
-      - name: Fail if tests failed
-        if: steps.unit.outcome == 'failure' || steps.integration.outcome == 'failure'
+      - name: Fail if tests failed or did not run
+        if: steps.unit.outcome != 'success' || steps.integration.outcome != 'success'
         run: |
-          echo "Unit or integration tests failed; see the manifest verification section." >&2
+          echo "Unit or integration tests did not succeed; see the manifest verification section." >&2
           exit 1
