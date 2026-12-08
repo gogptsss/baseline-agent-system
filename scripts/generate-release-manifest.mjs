@@ -13,11 +13,23 @@
  * the ref is the PR merge ref (refs/pull/<n>/merge); on push/tag --commit is
  * GITHUB_SHA and --ref stays GITHUB_REF.
  *
- * Content hashes are stable across machines: text artifacts are hashed after
- * CRLF/CR -> LF canonicalization (see LF_CANONICALIZED_ARTIFACTS), so a
- * Windows checkout and Linux CI produce the same sha256. If a text artifact
- * is added without adding it to that rule, generation fails loudly instead of
- * hashing checkout-specific bytes.
+ * Content hashes are stable across machines. Hashing is driven by the
+ * CONTENT of each artifact, not by its `type` label (Issue #6): if the
+ * bytes decode as strict UTF-8 they are text, so CRLF/CR -> LF
+ * canonicalization is applied before hashing, whatever the label says;
+ * a text file mislabeled as `binary` therefore hashes exactly the same
+ * as when it is labeled `text`. If the bytes are not valid UTF-8 they
+ * are true binary and are hashed raw, unchanged — so a binary artifact's
+ * manifest hash still equals the sha256 of the file itself. This matters
+ * for the whitepaper PDF: it contains CRLF bytes but is not valid UTF-8,
+ * so its hash is unchanged by Issue #6 (still d2ccda42… in the CI
+ * Manifest); byte-wise LF-normalizing it would have changed its hash
+ * and broken continuity with the PR #5 / main Manifests.
+ *
+ * The `type` field in HASHED_ARTIFACTS is therefore descriptive only
+ * (and still validated — an unknown type is an error); it no longer
+ * selects a hashing branch, so there is no LF-canonicalization allow-list
+ * to forget to update when a new artifact is added.
  *
  * Usage:
  *   npm ci
@@ -48,8 +60,9 @@ import { parse as parseYaml } from 'yaml';
 
 const VALID_STATUSES = new Set(['passed', 'failed', 'pending']);
 
-const LF_CANONICALIZED_ARTIFACTS = new Set(['README.md', 'index.html', '.mcp.json']);
-
+// Descriptive only (Issue #6): the `type` label does NOT select a hashing
+// branch. Hashing is driven by content — see canonicalizeForHash() — so a
+// text file mislabeled as `binary` (or vice versa) hashes identically.
 const HASHED_ARTIFACTS = {
   readme: { path: 'README.md', type: 'text' },
   whitepaper: { path: 'book/Baseline_Whitepaper.pdf', type: 'binary' },
@@ -112,22 +125,31 @@ function sha256(bytes) {
   return createHash('sha256').update(bytes).digest('hex');
 }
 
-function hashArtifact(root, name, spec) {
-  const bytes = readFileSync(path.join(root, spec.path));
-  if (spec.type === 'binary') {
-    return sha256(bytes);
+/**
+ * Canonicalize artifact bytes for hashing (Issue #6).
+ *
+ * - Valid strict UTF-8 => text: normalize CRLF/CR to LF, hash the
+ *   canonical UTF-8 bytes. The artifact's `type` label is ignored, so
+ *   mislabeling a text file as `binary` cannot change its hash.
+ * - Not valid UTF-8 => true binary: hash the raw bytes unchanged, so the
+ *   manifest hash still equals the sha256 of the file itself.
+ */
+function canonicalizeForHash(bytes) {
+  try {
+    const text = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+    const canonical = text.replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+    return Buffer.from(canonical, 'utf8');
+  } catch {
+    return bytes;
   }
-  if (spec.type !== 'text') {
+}
+
+function hashArtifact(root, name, spec) {
+  if (spec.type !== 'text' && spec.type !== 'binary') {
     throw new Error(`Unknown artifact type ${JSON.stringify(spec.type)} for ${name}`);
   }
-  if (!LF_CANONICALIZED_ARTIFACTS.has(spec.path)) {
-    throw new Error(
-      `Text artifact ${spec.path} (${name}) is not covered by the LF canonicalization rule; ` +
-        'add it to LF_CANONICALIZED_ARTIFACTS so its hash is stable across machines.',
-    );
-  }
-  const canonical = bytes.toString('utf8').replace(/\r\n/g, '\n').replace(/\r/g, '\n');
-  return sha256(Buffer.from(canonical, 'utf8'));
+  const bytes = readFileSync(path.join(root, spec.path));
+  return sha256(canonicalizeForHash(bytes));
 }
 
 function gitCommit(root) {

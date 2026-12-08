@@ -43,6 +43,17 @@ https://github.com/gogptsss/baseline-agent-system/commits/main
   README.md states a BAS version that disagrees with VERSION.yaml
   (`scripts/check-readme-version.mjs`). Generate one locally with
   `npm ci && node scripts/generate-release-manifest.mjs --output release-manifest.json`.
+- Hash rule (Issue #6, follow-up to PR #5 Reviewer round 2): hashing is
+  driven by artifact CONTENT, not by its `type` label. Bytes that decode
+  as strict UTF-8 are text and are hashed after CRLF/CR -> LF
+  canonicalization, whatever the label says — so a text file mislabeled
+  as `binary` now hashes exactly the same as when labeled `text`, and
+  mislabeling can no longer silently produce a platform-dependent hash.
+  Bytes that are not valid UTF-8 are true binary and are hashed raw, so
+  their manifest hash still equals the sha256 of the file itself (the
+  whitepaper PDF contains CRLF bytes but is not valid UTF-8, so its hash
+  is unchanged: d2ccda42… in the PR #5 / main Manifests). The `type`
+  field in `scripts/generate-release-manifest.mjs` is descriptive only.
 
 ## Historical State — 2026-11-29 (BAS fix v0.1.0), superseded, kept for traceability
 
