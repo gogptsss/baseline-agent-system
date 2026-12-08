@@ -138,6 +138,59 @@ describe('release manifest generation (Issue #4)', () => {
     }
   });
 
+  it('a text artifact mislabeled as binary hashes the same as when labeled text (Issue #6)', () => {
+    const dir = fixtureDir();
+    try {
+      // whitepaper is the artifact labeled `binary` in HASHED_ARTIFACTS.
+      // Give it CRLF text content: mislabeling must NOT change its hash.
+      const crlfText = '%PDF-fake\r\nline two\r\n';
+      writeFileSync(path.join(dir, 'book', 'Baseline_Whitepaper.pdf'), crlfText);
+      runGenerator(dir);
+      const manifest = JSON.parse(readFileSync(path.join(dir, 'release-manifest.json'), 'utf8'));
+      // Equals the LF-normalized hash, not the raw hash of the CRLF bytes.
+      expect(manifest.artifacts_sha256.whitepaper).toBe(sha256Text(crlfText));
+      expect(manifest.artifacts_sha256.whitepaper).not.toBe(
+        createHash('sha256').update(Buffer.from(crlfText, 'utf8')).digest('hex'),
+      );
+      // And equals the hash of the same content with LF line endings.
+      writeFileSync(path.join(dir, 'book', 'Baseline_Whitepaper.pdf'), '%PDF-fake\nline two\n');
+      runGenerator(dir);
+      const lfManifest = JSON.parse(readFileSync(path.join(dir, 'release-manifest.json'), 'utf8'));
+      expect(lfManifest.artifacts_sha256.whitepaper).toBe(manifest.artifacts_sha256.whitepaper);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it('a true binary artifact (not valid UTF-8) hashes raw, unchanged (Issue #6)', () => {
+    const dir = fixtureDir();
+    try {
+      // Non-UTF-8 bytes, including CRLF sequences that are part of the
+      // binary content (as in the real whitepaper PDF): hash must be the
+      // raw sha256 of the file, so it still matches `sha256sum` of the file.
+      const binary = Buffer.from([
+        0x25, 0x50, 0x44, 0x46, 0x93, 0x0d, 0x0a, 0x00, 0xff, 0x0d, 0x0a, 0xfe,
+      ]);
+      writeFileSync(path.join(dir, 'book', 'Baseline_Whitepaper.pdf'), binary);
+      runGenerator(dir);
+      const manifest = JSON.parse(readFileSync(path.join(dir, 'release-manifest.json'), 'utf8'));
+      expect(manifest.artifacts_sha256.whitepaper).toBe(
+        createHash('sha256').update(binary).digest('hex'),
+      );
+      // The real whitepaper PDF is also not valid UTF-8, so Issue #6 must
+      // leave its hash unchanged: the generator's hash for the real repo
+      // still equals the raw sha256 of the file (d2ccda42… in the PR #5 /
+      // main Manifests), not a canonicalized hash.
+      const realPdf = readFileSync(path.join(root, 'book', 'Baseline_Whitepaper.pdf'));
+      expect(() => new TextDecoder('utf-8', { fatal: true }).decode(realPdf)).toThrow();
+      expect(generateManifest(baseArgs(root)).artifacts_sha256.whitepaper).toBe(
+        createHash('sha256').update(realPdf).digest('hex'),
+      );
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
   it('maps only passed/failed/pending and rejects raw or empty step outcomes', () => {
     expect(mapStatus('passed')).toBe('passed');
     expect(mapStatus('failed')).toBe('failed');
