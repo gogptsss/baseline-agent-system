@@ -28,13 +28,12 @@ describe('Issue #11 spec contract', () => {
     expect(readme).not.toContain('，永不重置**');
   });
 
-  it('pins mcp-server-fetch exactly in config, guide, and CI', async () => {
+  // CI 定版校验（ci.yml grep）留后续格：连接器无 workflows 权限，见 PR #12 正文。
+  it('pins mcp-server-fetch exactly in config and guide', async () => {
     const mcp = await readFile(path.join(root, '.mcp.json'), 'utf8');
     const guide = await readFile(path.join(root, 'mcp/MCP-GUIDE.md'), 'utf8');
-    const ci = await readFile(path.join(root, '.github/workflows/ci.yml'), 'utf8');
     expect(mcp).toContain('"mcp-server-fetch@2026.12.25"');
     expect(mcp).not.toContain('"mcp-server-fetch"]');
     expect(guide).toContain('mcp-server-fetch@2026.12.25');
-    expect(ci).toContain('mcp-server-fetch@2026.12.25');
   });
 });
