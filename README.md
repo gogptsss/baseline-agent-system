@@ -130,7 +130,7 @@ A Baseline snapshot restores internal state only. Irreversible external side eff
 
 - GitHub Pages (simple): https://gogptsss.github.io/baseline-agent-system/
 - Cloudflare Pages (full): https://baseline-agent-system.pages.dev
-- Mirror (full): https://mweb.us.ci/
+- Live (full, Custom Domain via Cloudflare Pages): https://mweb.us.ci/
 
 ## License
 
