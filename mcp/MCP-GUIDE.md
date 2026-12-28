@@ -5,7 +5,7 @@ BAS = Baseline Agent System / 定锚系统
 > 说明：本指南是一个通用的 Web MCP 配置示例（web-fetch + Tavily 联网搜索），不是 BAS 自己的 Agent 服务端；BAS 本身不提供服务端。
 
 ## 2个 MCP 能力
-- web-fetch: 抓任意 URL(`uvx mcp-server-fetch`)
+- web-fetch: 抓任意 URL(`uvx mcp-server-fetch@2026.12.25`,版本锁定;升级须审查后改此定版号)
 - web-search: Tavily 联网搜索(`tavily-mcp@0.2.3`)
 
 ## 前置条件
