@@ -14,18 +14,18 @@ The website is a browser-side concept demo. It does not connect to or control a 
 - Cognitive OS: preset demo values and self-assessment sliders; not a validated cognitive measurement.
 - RAC: a local state-machine simulation; it does not suspend or roll back external agent actions.
 - Z Scale: an unvalidated self-report demo; answers and exports stay in browser memory/local files and are not a research dataset.
-- Cross-scale governance: six illustrative levels (W0–W5) with a fixed display formula; not empirically calibrated.
+- Scale Ontology: six illustrative levels (W0–W5) with a fixed display formula; not empirically calibrated. W0–W5 are frozen ontology language only: they do not enter engineering schedules and are not acceptance grades.
 - Paper: a concept note, not peer reviewed. The listed references are unverified because no DOI or stable source links are supplied. This repository does not provide independent experimental validation of the method.
 
-The six illustrative levels are: W0 Individual, W1 Organization, W2 Society, W3 Civilization, W4 Cosmos, and W5 Cross-scale. The website's three Personal/Team/Organization layers describe a separate workflow structure; they are not the same scale model.
+The six Scale Ontology levels are: W0 Individual, W1 Organization, W2 Society, W3 Civilization, W4 Cosmos, and W5 Cross-scale. The Governance Hierarchy is the separate Personal/Team/Org workflow structure; it is not the Scale Ontology, and the two names must not be used interchangeably.
 
 ## BAS = RETUNABILITY
 
 **RETUNABILITY (RE + TUNE + ABILITY) = RETURNABILITY + TUNABILITY**
 
-**可再调 = 可回返 + 可调参，回到基线 + 微调 1 点 + 重新进入，永不重置**
+**可再调 = 可回返 + 可调参，回到基线 + 微调 1 点 + 重新进入；Recover Before Reset（见下），不作绝对永不重置**
 
-## 3 Layers - From Meaning Intelligence v0.2.0
+## Governance Hierarchy (3 Layers) - From Meaning Intelligence v0.2.0
 
 One section only. The earlier short "3 Layers" summary has been merged into this detailed version; there is no second copy.
 
@@ -65,7 +65,17 @@ Score and Evidence are two different scales. Do not use one as a substitute for 
 
 A Score is self-recorded unless an independent replication says otherwise.
 
-### Evidence E0-E6: verification stages
+### Evidence E0-E6: three dimensions, never one blended score
+
+E0-E6 are read on three separate dimensions; no denominator-free composite score may collapse them:
+
+- Process state （流程状态）: where the work is in the pipeline. Push, posting （贴帖）, and merging are process nodes only; they are not evidence grades. Judgement sentence: "merged" states process state and says nothing about evidence quality or outcome.
+- Evidence quality （证据质量）: how well each claim is independently checkable (source, bytes/hash, post/commit id, re-read). Judgement sentence: a claim without a re-checkable source is marked 待核实 (unverified), however far the process has advanced.
+- Final outcome （最终结果）: whether the claim passed, failed, or is still open against its stated criterion. Judgement sentence: outcome is recorded only against the pre-stated criterion, with its denominator.
+
+Example, three cells side by side: 流程状态＝已合并 / 证据质量＝待核实 / 最终结果＝未通过. Posting is not landing （贴了≠落地）: a posted claim with unverified evidence and an unmet criterion stays unpassed.
+
+The E0-E6 stages below describe evidence traceability only:
 
 - E0 = Discovery: an audit / review flags the issue
 - E1 = Local file: the file on disk shows the issue
@@ -80,6 +90,34 @@ A Score is self-recorded unless an independent replication says otherwise.
 - A Claim may carry Score 5 only when E0-E6 are all present and traceable.
 - Score alone is not evidence. Evidence alone does not set the Score; the Score is the outcome rating once E0-E6 are complete.
 - Example: BAS-P001 is Score 5/5 (Done + Improved) with E0-E6 complete. That Score is self-recorded, not independent evaluation. See REPLICATION.md: this protocol tests reproducibility, not general effectiveness.
+
+
+## Ledgers, recovery, and the Baseline contract
+
+### Dual ledger （双账本）
+
+- State ledger （状态账本）: current state; it may be restored to a named snapshot. Definition, recovery rule, and correction rule: state is restored only to a sealed snapshot, and a correction replaces state while citing the snapshot it supersedes.
+- Event ledger （事件账本）: what happened; it is never erased. Definition, recovery rule, and correction rule: events are not restored or deleted; a correction is a new event citing the original event id and stating the voided scope. The project board is the current instance of the event ledger; old posts are corrected by new posts citing them, never edited or deleted.
+- This section defines rules in text only; it does not create a new ledger system.
+
+### Recover Before Reset
+
+Recover Before Reset replaces any absolute "never reset". Default is recover/retune. Isolation or a controlled reset is entered only when at least one holds: (1) the baseline itself is polluted, (2) the snapshot is incomplete, or (3) authorization has been revoked. No automatic reset trigger is preset; a human approves each controlled reset.
+
+Pre-reset checklist (all items checked before any reset): trigger condition named; isolation scope named; evidence sealed with hashes before reset; approver named; post-reset re-verification steps named; failure fallback named. If any item is missing, do not reset; record the missing item instead.
+
+### Baseline contract: irreversible side effects
+
+A Baseline snapshot restores internal state only. Irreversible external side effects do not revive or undo with a snapshot, and this contract does not promise external systems can be rolled back. Before recovery, verify each item against external reality:
+
+- Already sent （已发送）: stays sent; recovery sends a correction, it does not unsend.
+- Already published （已发布）: stays published; recovery publishes a correction citing the original.
+- Already paid （已支付）: stays paid; recovery records the payment, it does not refund by snapshot.
+- Authorization already revoked （已撤销授权）: stays revoked; recovery must re-obtain authorization, never restore it from snapshot.
+- External deletion （外部删除）: stays deleted externally; recovery re-creates only with fresh authorization.
+- Permission changes （权限变更）: current external permissions govern; snapshot permissions are not re-applied blindly.
+- Quota consumed （额度消耗）: stays consumed; recovery budgets from the current reading.
+- Received by a third party （第三方已接收）: receipt stands; recovery notifies, it cannot un-receive.
 
 ## Evidence - BAS Used to Fix BAS Itself
 

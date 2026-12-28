@@ -2,7 +2,7 @@
   "mcpServers": {
     "web-fetch": {
       "command": "uvx",
-      "args": ["mcp-server-fetch"]
+      "args": ["mcp-server-fetch@2026.12.25"]
     },
     "web-search": {
       "command": "npx",
