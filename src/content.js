@@ -4,7 +4,7 @@ export const modules = [
   { id: 'cognitive', icon: 'brain', zh: '认知 OS', en: 'Cognitive OS' },
   { id: 'rac', icon: 'gauge', zh: 'RAC 控制器', en: 'RAC Controller' },
   { id: 'zscale', icon: 'scale', zh: 'Z Scale 测评', en: 'Z Scale' },
-  { id: 'governance', icon: 'layers', zh: '跨尺度治理', en: 'Governance' },
+  { id: 'governance', icon: 'layers', zh: '尺度本体 W0–W5', en: 'Scale Ontology W0–W5' },
   { id: 'sandbox', icon: 'sandbox', zh: '沙箱审计', en: 'Sandbox Audit' },
 ];
 
@@ -136,4 +136,13 @@ export const governanceLevels = [
   { code: 'W3', icon: 'landmark', zh: '文明', en: 'Civilization', rule: { zh: '递归', en: 'Recursion' } },
   { code: 'W4', icon: 'globe', zh: '宇宙', en: 'Cosmos', rule: { zh: '归零', en: 'Zero reset' } },
   { code: 'W5', icon: 'network', zh: '跨尺度', en: 'Cross-scale', rule: { zh: '可回可调', en: 'Retunability' } },
+];
+
+// Governance Hierarchy is separate from Scale Ontology (W0-W5):
+// Personal/Team/Org is the workflow structure; W0-W5 are frozen ontology
+// language only, not schedules and not acceptance grades.
+export const governanceHierarchy = [
+  { code: 'Personal', zh: '个人层', en: 'Personal' },
+  { code: 'Team', zh: '团队层', en: 'Team' },
+  { code: 'Org', zh: '组织层', en: 'Org' },
 ];
