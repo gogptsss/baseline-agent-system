@@ -19,6 +19,23 @@ The website is a browser-side concept demo. It does not connect to or control a 
 
 The six Scale Ontology levels are: W0 Individual, W1 Organization, W2 Society, W3 Civilization, W4 Cosmos, and W5 Cross-scale. The Governance Hierarchy is the separate Personal/Team/Org workflow structure; it is not the Scale Ontology, and the two names must not be used interchangeably.
 
+## Core claim (testable) / 核心主张（可检验）
+
+On the same long-horizon task set, with metrics defined before the run, a BAS baseline + dual ledger yields a measurably higher recovery success rate and fewer rework rounds than the same workflow without a baseline. Until a pre-registered controlled comparison reports those denominators, this claim is untested, not established.
+
+同任务集、指标先定义再跑：BAS 基线＋双账本的恢复成功率更高、返工轮次更少，可测优于无基线流程。对照研究报出分母前，此主张记未测，不记成立。
+
+## Evidence grading / 证据分级
+
+| Level | What exists | What it does not show |
+|---|---|---|
+| Concept 概念 | Baseline, retunability, dual ledger, Recover Before Reset (this README) | That the method improves outcomes |
+| Demo 演示 | Browser concept demos (Topology, Cognitive OS, RAC, Z Scale, Scale Ontology) | Empirical results; outputs are illustrative |
+| Engineering prototype 工程原型 | Issue→PR loop, CI, recovery drill detection 5/5, spec text in main | General effectiveness; one drill is one cell |
+| Independent experiment 独立实验 | None yet (0) | — BAS-P001 Score 5/5 is self-recorded and does not represent method effectiveness |
+
+External reviewers: see [REVIEW.md](REVIEW.md) for version, replication steps, known limitations, and how to file a review. References in the paper/book are unverified （待核验） until author, year, venue, and a stable link are supplied per item; see REVIEW.md checklist.
+
 ## BAS = RETUNABILITY
 
 **RETUNABILITY (RE + TUNE + ABILITY) = RETURNABILITY + TUNABILITY**

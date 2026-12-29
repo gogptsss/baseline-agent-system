@@ -51,13 +51,13 @@ describe('application shell', () => {
     expect(screen.getByRole('button', { name: 'Pause', exact: true })).toBeVisible();
     expect(screen.getByLabelText('Evolution speed')).toBeVisible();
 
-    await user.click(screen.getByRole('button', { name: 'Governance', exact: true }));
+    await user.click(screen.getByRole('button', { name: 'Scale Ontology W0–W5', exact: true }));
     expect(screen.getByText(/Simulation output \(not empirical evidence\)/)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Sandbox Audit', exact: true })).toBeVisible();
     expect(screen.getByText(`Version ${releaseVersion} · Site ${siteVersion}`)).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: '中文 CN' }));
     expect(document.documentElement.lang).toBe('zh-CN');
-    expect(screen.getByRole('heading', { name: '跨尺度治理演示' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: '尺度本体 W0–W5 演示' })).toBeInTheDocument();
   });
 });

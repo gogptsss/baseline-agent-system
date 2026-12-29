@@ -18,7 +18,7 @@ const iconMap = {
 const copy = {
   zh: {
     eyebrow: 'W0–W5 · 固定显示公式',
-    title: '跨尺度治理演示',
+    title: '尺度本体 W0–W5 演示',
     description: '六层映射用于说明概念：个体 → 组织 → 社会 → 文明 → 宇宙 → 跨尺度。',
     badge: '固定公式模拟',
     consistency: '一致性 Consistency',
@@ -31,7 +31,7 @@ const copy = {
   },
   en: {
     eyebrow: 'W0–W5 · Fixed display formula',
-    title: 'Cross-Scale Governance Demo',
+    title: 'Scale Ontology W0–W5 Demo',
     description: 'The six-level mapping is illustrative: Individual → Organization → Society → Civilization → Cosmos → Cross-scale.',
     badge: 'Fixed-formula simulation',
     consistency: 'Consistency',
